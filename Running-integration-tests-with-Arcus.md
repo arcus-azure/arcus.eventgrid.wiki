@@ -8,8 +8,6 @@ You can easily check if an event is received:
 _hybridConnectionHost.GetReceivedEvent(eventId, retryCount: 5)
 ```
 
-_Note : This is using an exponentional back-off._
-
 ## Example
 Here is an example of how you can setup the `HybridConnectionHost` and receive query for events in your tests:
 ```csharp
