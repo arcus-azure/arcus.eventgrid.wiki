@@ -1,3 +1,16 @@
+We provide some minimal testing infrastructure that allows you to run integration tests on top of Azure Event Grid.
+
+## Receiving events in your tests
+By using the `HybridConnectionHost` you can subscribe to Azure Event Grid events on a custom topic and consume them in your tests. This is achieved by setting up a [Azure Relay Hybrid Connection](https://docs.microsoft.com/en-us/azure/service-bus-relay/relay-what-is-it#hybrid-connections) which is subscribing for events and storing them internally in the host.
+
+You can easily check if an event is received:
+```csharp
+_hybridConnectionHost.GetReceivedEvent(eventId, retryCount: 5)
+```
+
+_Note : This is using an exponentional back-off._
+
+## Example
 Here is an example of how you can setup the `HybridConnectionHost` and receive query for events in your tests:
 ```csharp
 [Trait(name: "Category", value: "Integration")]
