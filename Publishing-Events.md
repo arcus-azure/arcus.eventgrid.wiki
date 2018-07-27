@@ -1,0 +1,19 @@
+We provide support for publishing custom events to a custom Azure Event Grid Topics.
+
+Create an `EventGridPublisher` by specifying the endpoint & authentication key of your custom topic endpoint.
+```csharp
+var eventGridPublisher = EventGridPublisher.Create(topicEndpoint, endpointKey);
+```
+
+Create your event payload and publish it
+```csharp
+string eventSubject = "/cars/1-TOM-337";
+string eventType = "Arcus.Docs.NewCarRegistered";
+string eventId = Guid.NewGuid().ToString();
+var events = new List<NewCarRegisteredEvent>
+{
+    new NewCarRegisteredEvent(licensePlate)
+};
+
+await eventGridPublisher.Publish(eventSubject, eventType, events, eventId);
+```
