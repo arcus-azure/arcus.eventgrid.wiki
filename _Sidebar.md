@@ -1,4 +1,5 @@
-- Features
-   - []
-- Testing
+- **Features**
+   - [Publishing Events](https://github.com/arcus-azure/arcus.eventgrid/wiki/Publishing-Events)
+   - [Supported Event Contracts](https://github.com/arcus-azure/arcus.eventgrid/wiki/Supported-Event-Contracts)
+- **Testing**
    - [Running integration tests with Arcus](https://github.com/arcus-azure/arcus.eventgrid/wiki/Running-integration-tests-with-Arcus)
