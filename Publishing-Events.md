@@ -1,5 +1,10 @@
 We provide support for publishing custom events to a custom Azure Event Grid Topics.
 
+Import the following namespace into your project:
+```csharp
+using Arcus.EventGrid.Publishing;
+```
+
 Create an `EventGridPublisher` by specifying the endpoint & authentication key of your custom topic endpoint.
 ```csharp
 var eventGridPublisher = EventGridPublisher.Create(topicEndpoint, endpointKey);
