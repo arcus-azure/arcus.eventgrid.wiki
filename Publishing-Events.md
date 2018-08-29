@@ -5,9 +5,12 @@ Import the following namespace into your project:
 using Arcus.EventGrid.Publishing;
 ```
 
-Create an `EventGridPublisher` by specifying the endpoint & authentication key of your custom topic endpoint.
+Next, create an `EventGridPublisher` instance via the `EventGridPubsliherBuilder` which requires the endpoint & authentication key of your custom topic endpoint.
 ```csharp
-var eventGridPublisher = EventGridPublisher.Create(topicEndpoint, endpointKey);
+var eventGridPublisher = 
+    EventGridPublisher
+        .ForTopic(topicEndpoint)
+        .UsingAuthenticationKey(endpointKey);
 ```
 
 Create your event payload and publish it
