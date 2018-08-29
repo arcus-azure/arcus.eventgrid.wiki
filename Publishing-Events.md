@@ -10,7 +10,8 @@ Next, create an `EventGridPublisher` instance via the `EventGridPubsliherBuilder
 var eventGridPublisher = 
     EventGridPublisher
         .ForTopic(topicEndpoint)
-        .UsingAuthenticationKey(endpointKey);
+        .UsingAuthenticationKey(endpointKey)
+        .Build();
 ```
 
 Create your event payload and publish it
