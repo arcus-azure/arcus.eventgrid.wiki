@@ -5,7 +5,7 @@ Import the following namespace into your project:
 using Arcus.EventGrid.Publishing;
 ```
 
-Next, create an `EventGridPublisher` instance via the `EventGridPubsliherBuilder` which requires the endpoint & authentication key of your custom topic endpoint.
+Next, create an `EventGridPublisher` instance via the `EventGridPublisherBuilder` which requires the endpoint & authentication key of your custom topic endpoint.
 ```csharp
 var eventGridPublisher = 
     EventGridPublisher
