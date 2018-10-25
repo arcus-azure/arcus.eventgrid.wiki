@@ -44,19 +44,18 @@ public class EventPublishingTests : IAsyncLifetime
         // Arrange
         var topicEndpoint = "<topic-endpoint>";
         var endpointKey = "<endpoint-key>";
-        const string eventSubject = "integration-test";
-        const string eventType = "integration-test-event";
         const string licensePlate = "1-TOM-337";
-        var eventId = Guid.NewGuid().ToString();
-        var events = new List<NewCarRegisteredEvent>
-        {
-            new NewCarRegisteredEvent(licensePlate)
-        };
+        string eventSubject = $"/cars/{licensePlate}";
+        string eventId = Guid.NewGuid().ToString();
+        var @event = new NewCarRegistered(eventId, eventSubject, licensePlate);
 
         // Act
-        var eventGridPublisher = EventGridPublisher.Create(topicEndpoint, endpointKey);
-        await eventGridPublisher.Publish(eventSubject, eventType, events, eventId);
-        
+        var eventGridPublisher = EventGridPublisherBuilder
+                                        .ForTopic(topicEndpoint)
+                                        .UsingAuthenticationKey(endpointKey)
+                                        .Build();
+        await eventGridPublisher.Publish(@event);
+
         // Assert
         var receivedEvent = _hybridConnectionHost.GetReceivedEvent(eventId);
         Assert.NotEmpty(receivedEvent);
