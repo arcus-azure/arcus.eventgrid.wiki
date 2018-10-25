@@ -13,15 +13,14 @@ var eventGridPublisher = EventGridPublisher
                            .Build();
 ```
 
-Create your event payload and publish it
+Create your event that you want to publish
 ```csharp
-string eventSubject = "/cars/1-TOM-337";
-string eventType = "Arcus.Docs.NewCarRegistered";
+string licensePlate = "1-TOM-337";
+string eventSubject = $"/cars/{licensePlate}";
 string eventId = Guid.NewGuid().ToString();
-var events = new List<NewCarRegisteredEvent>
-{
-    new NewCarRegisteredEvent(licensePlate)
-};
+var @event = new NewCarRegistered(eventId, eventSubject, licensePlate);
 
-await eventGridPublisher.Publish(eventSubject, eventType, events, eventId);
+await eventGridPublisher.Publish(@event);
 ```
+
+Alternatively you can publish a list of events by using `await eventGridPublisher.PublishMany(events);`.
