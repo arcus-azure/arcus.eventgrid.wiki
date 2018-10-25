@@ -1,6 +1,6 @@
 We provide support for deserializing events to typed objects:
 ```csharp
-var eventGridMessage = EventGridMessage<BlobEventData>.Parse(rawEvent)
+var eventGridMessage = EventGridParser.Parse<BlobCreated>(rawEvent)
 ```
 
 Currently we provide support for the following events:
